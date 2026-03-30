@@ -4,6 +4,8 @@ import { CanvasBlock } from './components/CanvasBlock';
 import { AIAssistant } from './components/AIAssistant';
 import { INITIAL_BLOCKS, CanvasBlockData } from './types';
 import { cn } from './lib/utils';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 export default function App() {
   const [blocks, setBlocks] = useState<CanvasBlockData[]>(INITIAL_BLOCKS);
@@ -57,12 +59,53 @@ export default function App() {
     }
   };
 
+  const handleExport = () => {
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    
+    // Header
+    doc.setFontSize(20);
+    doc.setTextColor(33, 33, 33);
+    doc.text('Relatório de Estratégia IA', 14, 22);
+    
+    doc.setFontSize(14);
+    doc.setTextColor(100, 100, 100);
+    doc.text(projectTitle, 14, 32);
+    
+    doc.setFontSize(10);
+    doc.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, 14, 40);
+    
+    // Table Data
+    const tableData = blocks.map(block => [
+      block.category,
+      block.title,
+      block.content || '(Vazio)'
+    ]);
+    
+    autoTable(doc, {
+      startY: 50,
+      head: [['Categoria', 'Campo', 'Conteúdo']],
+      body: tableData,
+      theme: 'striped',
+      headStyles: { fillColor: [103, 80, 164], textColor: [255, 255, 255] },
+      columnStyles: {
+        0: { cellWidth: 30, fontStyle: 'bold' },
+        1: { cellWidth: 50, fontStyle: 'bold' },
+        2: { cellWidth: 'auto' }
+      },
+      styles: { overflow: 'linebreak', cellPadding: 5 },
+      margin: { top: 50 }
+    });
+    
+    doc.save(`${projectTitle.replace(/\s+/g, '_')}_Relatorio_IA.pdf`);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-surface">
       {/* Header */}
       <header className="bg-white border-b border-outline-variant/10 px-6 py-4 flex justify-between items-center z-10">
         <div className="flex items-center gap-4">
-          <span className="text-2xl font-black tracking-tighter text-on-surface">AI Idea Canvas</span>
+          <span className="text-2xl font-black tracking-tighter text-on-surface">IA Canvas</span>
           <nav className="hidden md:flex gap-6 ml-8">
           </nav>
         </div>
@@ -79,7 +122,10 @@ export default function App() {
             <Save className="w-4 h-4" />
             Save
           </button>
-          <button className="px-5 py-2 text-sm font-semibold bg-primary text-on-primary rounded-md shadow-sm hover:opacity-90 transition-all active:scale-95 bg-gradient-to-b from-primary-dim to-primary flex items-center gap-2">
+          <button 
+            onClick={handleExport}
+            className="px-5 py-2 text-sm font-semibold bg-primary text-on-primary rounded-md shadow-sm hover:opacity-90 transition-all active:scale-95 bg-gradient-to-b from-primary-dim to-primary flex items-center gap-2"
+          >
             <Download className="w-4 h-4" />
             Export
           </button>
@@ -124,7 +170,7 @@ export default function App() {
                 </>
               )}
             </div>
-            <p className="mt-1 text-on-surface-variant font-medium tracking-wide text-[10px] uppercase">Drafting a high-end digital architecture</p>
+            <p className="mt-1 text-on-surface-variant font-medium tracking-wide text-[10px] uppercase">Modele uma solução de IA de ponta</p>
           </div>
           <div className="flex items-center gap-3">
             <span className={cn(
@@ -134,9 +180,9 @@ export default function App() {
               AI Assistant {isAIAssistantActive ? 'On' : 'Off'}
             </span>
             <button 
-              onClick={() => setIsAIAssistantActive(!isAIAssistantActive)}
+              disabled
               className={cn(
-                "relative w-10 h-5 rounded-full transition-colors duration-200 focus:outline-none cursor-pointer",
+                "relative w-10 h-5 rounded-full transition-colors duration-200 focus:outline-none cursor-not-allowed opacity-80",
                 isAIAssistantActive ? "bg-primary" : "bg-surface-container-highest"
               )}
             >
@@ -163,7 +209,7 @@ export default function App() {
                 block={block}
                 onChange={handleContentChange}
                 onAISuggest={triggerAISuggestion}
-                isAIAssistantActive={isAIAssistantActive}
+                isAIAssistantActive={false}
                 isAlternate={isAlternate}
               />
             );
