@@ -16,7 +16,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Quem são as pessoas impactadas? Qual o cenário crítico atual?',
     content: '',
     category: 'CONTEXTO',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'value-prop',
@@ -25,7 +25,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: "Qual a 'mágica' exclusiva da inteligência artificial neste contexto?",
     content: '',
     category: 'SOLUÇÃO',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'collaboration',
@@ -34,7 +34,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Automação total, assistência em tempo real ou revisão posterior?',
     content: '',
     category: 'OPERAÇÃO',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'action',
@@ -43,16 +43,16 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Quem toma a decisão final? Qual o workflow automático disparado?',
     content: '',
     category: 'EXECUÇÃO',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'prediction',
-    title: 'A Predição (O "Palpite" da Máquina)',
-    description: 'A informação que a máquina vai gerar para diminuir sua incerteza.',
-    placeholder: 'O que exatamente o modelo vai prever ou classificar?',
+    title: 'Ferramentas Utilizadas',
+    description: 'As tecnologias, frameworks e bibliotecas que compõem a solução.',
+    placeholder: 'Quais ferramentas, técnicas e tecnologias planeja utilizar?',
     content: '',
     category: 'MECÂNICA',
-    gridSpan: 'col-span-4',
+    gridSpan: 'col-span-12 md:col-span-4',
   },
   {
     id: 'judgment',
@@ -61,7 +61,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Qual o custo de um falso positivo ou negativo?',
     content: '',
     category: 'QUALIDADE',
-    gridSpan: 'col-span-4',
+    gridSpan: 'col-span-12 md:col-span-4',
   },
   {
     id: 'data-sources',
@@ -70,7 +70,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'APIs, bancos de dados, logs históricos, sensores...',
     content: '',
     category: 'INFRAESTRUTURA',
-    gridSpan: 'col-span-4',
+    gridSpan: 'col-span-12 md:col-span-4',
   },
   {
     id: 'privacy',
@@ -79,7 +79,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Como os dados pessoais são tratados e protegidos?',
     content: '',
     category: 'GOVERNANÇA',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'transparency',
@@ -88,7 +88,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Como o usuário saberá os motivos por trás da recomendação?',
     content: '',
     category: 'ÉTICA',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'change-management',
@@ -97,7 +97,7 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'Treinamentos, comunicação interna e mitigação de medos.',
     content: '',
     category: 'CULTURA',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
   {
     id: 'metrics',
@@ -106,6 +106,6 @@ export const INITIAL_BLOCKS: CanvasBlockData[] = [
     placeholder: 'KPIs de negócio, precisão do modelo e economia de tempo.',
     content: '',
     category: 'RESULTADO',
-    gridSpan: 'col-span-3',
+    gridSpan: 'col-span-12 md:col-span-6 lg:col-span-3',
   },
 ];

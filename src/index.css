@@ -68,5 +68,5 @@
 }
 
 .canvas-block-hover {
-  @apply transition-colors duration-200 hover:bg-surface-container-low;
+  @apply transition-all duration-200 hover:ring-2 hover:ring-primary hover:ring-inset hover:z-20;
 }
